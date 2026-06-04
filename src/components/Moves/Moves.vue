@@ -34,7 +34,7 @@
   </div>
 
   <q-dialog v-model="showEditor" :maximized="$q.platform.is.mobile">
-    <m-editor />
+    <m-editor @close="showEditor = false" :move="editorData" />
   </q-dialog>
 </template>
 
@@ -106,10 +106,11 @@ export default defineComponent({
     return {
       starforged,
       filter,
-      addMove,
-      editMove,
       show,
       showEditor,
+      editorData,
+      addMove,
+      editMove,
     };
   },
 });

@@ -2,7 +2,6 @@ import { IMove, IDisplayWithTitle, IMoveTrigger, ISource } from 'dataforged';
 import { uid } from 'quasar';
 
 export const NewCustomMove = (name: string): IMove => {
-  console.log(name);
   return {
     $id: 'Stargazer/Moves/Custom/' + uid(),
     Name: name,
