@@ -45,6 +45,7 @@ export const useOracles = defineStore({
       oracle.Table?.forEach((r, i) => (oracle.Table![i].Result = stripTags(r.Result)));
 
       const storeCopy = JSON.parse(JSON.stringify(oracle)) as ICustomOracle;
+      //TODO: errors should be logged as errors
       await db.oracles.put(storeCopy).catch((err) => console.log(err));
 
       // repopulate store

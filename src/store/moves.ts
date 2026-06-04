@@ -36,9 +36,21 @@ export const useMoves = defineStore({
         }
       }
     },
-    //TODO: feat/custom-moves: save action
+
+    async save(move: IMove) {
+      //TODO: feat/custom-moves: make sure to strip tags from user gen content
+
+      const storeCopy = JSON.parse(JSON.stringify(move)) as IMove;
+      await db.moves.put(storeCopy).catch((err) => console.error(err));
+
+      //repopulate the store
+      await this.populateStore();
+    },
+
     //TODO: feat/custom-moves: delete action
+
     //TODO: feat/custom-moves: exportData action
+
     //TODO: feat/custom-moves: loadData action
   },
 });
