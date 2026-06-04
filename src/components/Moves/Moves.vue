@@ -44,8 +44,7 @@ import { starforged } from 'dataforged';
 import { IMove } from 'dataforged';
 //import { Moves } from 'src/lib/moves';
 
-//TODO: replace NewCustomOracle with NewCustomMove
-import {NewCustomOracle} from 'src/lib/oracles'
+import { NewCustomMove } from 'src/lib/moves';
 
 import Move from 'src/components/Moves/Move.vue';
 
@@ -60,7 +59,7 @@ export default defineComponent({
     // TODO: Should open a form to create a custom move
     const addMove = () => {
       console.log("add move");
-      editorData.value = NewCustomOracle('Custom Move');
+      editorData.value = NewCustomMove('Custom Move');
       showEditor.value = true;
     }
 
