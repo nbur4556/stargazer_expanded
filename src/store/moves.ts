@@ -41,6 +41,7 @@ export const useMoves = defineStore({
       //TODO: feat/custom-moves: make sure to strip tags from user gen content
 
       const storeCopy = JSON.parse(JSON.stringify(move)) as IMove;
+      //FIX: feat/custom-moves: {name: NotFoundError, message: IDBDatabase.transation: 'moves' is not a known object store name}
       await db.moves.put(storeCopy).catch((err) => console.error(err));
 
       //repopulate the store

@@ -31,8 +31,9 @@
 
 <script lang="ts">
 import { computed, defineComponent, PropType, ref, watch } from 'vue';
-
 import { IMove } from 'dataforged';
+
+import { useMoves } from "src/store/moves";
 
 export default defineComponent({
   name: 'MEditor',
@@ -45,15 +46,14 @@ export default defineComponent({
   emits: ['close'],
   setup(props, { emit }) {
     const data = ref(props.move);
+    const moves = useMoves();
 
     //TODO: feat/custom-moves: save functionality
-    // const save = () => moves.save(data.value);
+    const save = () => moves.save(data.value);
 
     //TODO: feat/custom-moves: delete functionality
 
-    return {data};
-    //TODO: feat/custom-moves: save functionality
-    // return {data, save};
+    return {data, save};
   },
 });
 </script>
