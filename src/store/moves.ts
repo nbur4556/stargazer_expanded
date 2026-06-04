@@ -1,6 +1,19 @@
 import { defineStore } from 'pinia';
 import { IMove } from 'dataforged';
 
+import { db } from 'src/lib/db';
+// import { stripTags, now } from 'src/lib/util';
+
+//TODO: feat/custom-moves: this is used to strip tags from user generated content (see oracle store). This should probably be done for the name, category, and text for best secure pactice.
+const strip = (moves: IMove[]): IMove[] => {
+  moves.forEach((o, i) => {
+    console.log(o);
+    console.log(i);
+  });
+
+  return moves;
+};
+
 export const useMoves = defineStore({
   id: 'moves',
 
@@ -11,7 +24,18 @@ export const useMoves = defineStore({
   },
 
   actions: {
-    //TODO: feat/custom-moves: populateStore action
+    //TODO: feat/custom-moves: where will the populate store action be called?
+    async populateStore() {
+      await db.moves.count(); // This is a hack that pokes the db after a data load
+      if ((await db.moves.count()) > 0) {
+        try {
+          const moves = await db.moves.toArray();
+          this.data = strip(moves);
+        } catch (err) {
+          console.log(err);
+        }
+      }
+    },
     //TODO: feat/custom-moves: save action
     //TODO: feat/custom-moves: delete action
     //TODO: feat/custom-moves: exportData action
