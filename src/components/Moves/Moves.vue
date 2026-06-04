@@ -14,7 +14,10 @@
         <q-icon name="search" />
       </template>
     </q-input>
-    <q-btn label="Add custom move" outline @click="createCustomMove" />
+    <div class="row justify-between q-ma-xs items-center">
+      <div class="col-grow text-bold">Add Custom Move</div>
+      <q-btn class="col-shrink" icon="add_circle" flat dense @click="createCustomMove" />
+    </div>
     <div v-for="(category, index) in starforged['Move Categories']" :key="index">
       <div v-for="(move, mIndex) in category.Moves" :key="mIndex">
         <div v-if="show(category.Name, move)" class="q-mb-sm">
