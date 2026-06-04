@@ -44,9 +44,6 @@ import { starforged } from 'dataforged';
 import { IMove } from 'dataforged';
 //import { Moves } from 'src/lib/moves';
 
-// TODO: replace ICustomOracle with ICustomMove
-import {ICustomOracle} from '../models';
-
 //TODO: replace NewCustomOracle with NewCustomMove
 import {NewCustomOracle} from 'src/lib/oracles'
 
@@ -58,12 +55,12 @@ export default defineComponent({
   setup() {
     const filter = ref('');
     const showEditor = ref(false);
-    const editorData = ref(<ICustomOracle>{});
+    const editorData = ref(<IMove>{});
 
     // TODO: Should open a form to create a custom move
     const addMove = () => {
       console.log("add move");
-      // editorData.value = NewCustomOracle('Custom Move');
+      editorData.value = NewCustomOracle('Custom Move');
       showEditor.value = true;
     }
 
