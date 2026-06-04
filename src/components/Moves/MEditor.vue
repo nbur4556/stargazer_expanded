@@ -45,11 +45,11 @@ export default defineComponent({
   emits: ['close'],
   setup(props, { emit }) {
     const data = ref(props.move);
-    console.log(props.move);
-    console.log(data);
 
     //TODO: feat/custom-moves: save functionality
     // const save = () => moves.save(data.value);
+
+    //TODO: feat/custom-moves: delete functionality
 
     return {data};
     //TODO: feat/custom-moves: save functionality
