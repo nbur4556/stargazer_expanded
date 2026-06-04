@@ -1,4 +1,10 @@
 <template>
+  <!-- //TODO: feat/custom-moves: should be able to edit custom moves -->
+  <!-- //TODO: feat/custom-moves: should be able to delete custom moves -->
+  <!-- //TODO: feat/custom-moves: should be able to import custom moves -->
+  <!-- //TODO: feat/custom-moves: should be able to export custom moves -->
+  <!-- //TODO: feat/custom-moves: custom moves should persist between sessions -->
+  <!-- //TODO: feat/custom-moves: any automated testing that the custom moves should be added to? -->
   <div>
     <q-input
       class="q-my-sm"
@@ -28,12 +34,7 @@
   </div>
 
   <q-dialog v-model="showEditor" :maximized="$q.platform.is.mobile">
-    <!-- //TODO: should be its own Editor component, see OEditor -->
-    <q-card>
-      <q-card-section class="row full-width items-baseline">
-        <div>Hello World</div>
-      </q-card-section>
-    </q-card>
+    <m-editor />
   </q-dialog>
 </template>
 
@@ -42,15 +43,15 @@ import { defineComponent, ref } from 'vue';
 
 import { starforged } from 'dataforged';
 import { IMove } from 'dataforged';
-//import { Moves } from 'src/lib/moves';
 
 import { NewCustomMove } from 'src/lib/moves';
 
 import Move from 'src/components/Moves/Move.vue';
+import MEditor from 'src/components/Moves/MEditor.vue';
 
 export default defineComponent({
   name: 'Moves',
-  components: { Move },
+  components: { Move, MEditor },
   setup() {
     const filter = ref('');
     const showEditor = ref(false);
@@ -58,7 +59,6 @@ export default defineComponent({
 
     // TODO: Should open a form to create a custom move
     const addMove = () => {
-      console.log("add move");
       editorData.value = NewCustomMove('Custom Move');
       showEditor.value = true;
     }
