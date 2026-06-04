@@ -14,6 +14,7 @@
         <q-icon name="search" />
       </template>
     </q-input>
+    <q-btn label="Add custom move" outline @click="createCustomMove" />
     <div v-for="(category, index) in starforged['Move Categories']" :key="index">
       <div v-for="(move, mIndex) in category.Moves" :key="mIndex">
         <div v-if="show(category.Name, move)" class="q-mb-sm">
@@ -73,9 +74,14 @@ export default defineComponent({
       return false;
     };
 
+    const createCustomMove = () => {
+      alert("hello custom move");
+    }
+
     return {
       starforged,
       filter,
+      createCustomMove,
       show,
     };
   },
