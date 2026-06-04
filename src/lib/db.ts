@@ -18,6 +18,9 @@ export class StargazerDB extends Dexie {
       campaign: '&id',
       assets: '&id',
       oracles: '&$id',
+    });
+
+    this.version(3).stores({
       moves: '&$id',
     });
 
