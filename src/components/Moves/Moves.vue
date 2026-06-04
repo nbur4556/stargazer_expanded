@@ -16,7 +16,7 @@
     </q-input>
     <div class="row justify-between q-ma-xs items-center">
       <div class="col-grow text-bold">Add Custom Move</div>
-      <q-btn class="col-shrink" icon="add_circle" flat dense @click="createCustomMove" />
+      <q-btn class="col-shrink" icon="add_circle" flat dense @click="addMove" />
     </div>
     <div v-for="(category, index) in starforged['Move Categories']" :key="index">
       <div v-for="(move, mIndex) in category.Moves" :key="mIndex">
@@ -26,6 +26,15 @@
       </div>
     </div>
   </div>
+
+  <q-dialog v-model="showEditor" :maximized="$q.platform.is.mobile">
+    <!-- //TODO: should be its own Editor component, see OEditor -->
+    <q-card>
+      <q-card-section class="row full-width items-baseline">
+        <div>Hello World</div>
+      </q-card-section>
+    </q-card>
+  </q-dialog>
 </template>
 
 <script lang="ts">
@@ -35,6 +44,12 @@ import { starforged } from 'dataforged';
 import { IMove } from 'dataforged';
 //import { Moves } from 'src/lib/moves';
 
+// TODO: replace ICustomOracle with ICustomMove
+import {ICustomOracle} from '../models';
+
+//TODO: replace NewCustomOracle with NewCustomMove
+import {NewCustomOracle} from 'src/lib/oracles'
+
 import Move from 'src/components/Moves/Move.vue';
 
 export default defineComponent({
@@ -42,6 +57,21 @@ export default defineComponent({
   components: { Move },
   setup() {
     const filter = ref('');
+    const showEditor = ref(false);
+    const editorData = ref(<ICustomOracle>{});
+
+    // TODO: Should open a form to create a custom move
+    const addMove = () => {
+      console.log("add move");
+      // editorData.value = NewCustomOracle('Custom Move');
+      showEditor.value = true;
+    }
+
+    //TODO: should edit an existing custom move
+    const editMove = () => {
+      console.log("edit move");
+    }
+
     const show = (category: string, move: IMove): boolean => {
       if (filter.value === '' || filter.value === null) {
         return true;
@@ -77,15 +107,13 @@ export default defineComponent({
       return false;
     };
 
-    const createCustomMove = () => {
-      alert("hello custom move");
-    }
-
     return {
       starforged,
       filter,
-      createCustomMove,
+      addMove,
+      editMove,
       show,
+      showEditor,
     };
   },
 });
