@@ -65,7 +65,7 @@ export default defineComponent({
 
     //TODO: should edit an existing custom move
     const editMove = () => {
-      console.log("edit move");
+      console.log('edit move');
     }
 
     const show = (category: string, move: IMove): boolean => {

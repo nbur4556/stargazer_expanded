@@ -33,7 +33,7 @@
 import { computed, defineComponent, PropType, ref, watch } from 'vue';
 import { IMove } from 'dataforged';
 
-import { useMoves } from "src/store/moves";
+import { useMoves } from 'src/store/moves';
 
 export default defineComponent({
   name: 'MEditor',
